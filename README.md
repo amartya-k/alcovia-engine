@@ -15,3 +15,5 @@ node --test tests/test_frontend.js # Node 18+
 **Assumptions:** stable student reference across triggers; signed mock payment webhook; delivery window [08:00,20:00) IST; three reminders per incomplete stage, then CRO escalation. First authenticated login (simulated) is activation evidence; first app-open alone is insufficient. Parent links expire after seven days. Question versions pin at login. Daily study checks and missed-mentor events demonstrate engagement. No LLM controls branching.
 
 **Boundaries:** synthetic contacts and mock provider receipts only; no real APK, OTP, gateway, or messages. Local admin key is demo auth; production needs RBAC, encrypted secrets, real provider idempotency/reconciliation, HTTPS, and a PostgreSQL worker queue. Relative outbox links represent production absolute URLs. Set custom admin/webhook secrets before non-local binding. `--real-clock --db live.sqlite3` uses wall time.
+
+**Hosted demo:** Deploy the included `render.yaml` Blueprint on Render (free web service with generated admin and webhook secrets). Free-instance restarts can reset SQLite demo data; this is a short-lived sandbox, not production storage.
